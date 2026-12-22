@@ -1,0 +1,46 @@
+/* Design tokens. Change a value here and every page follows. */
+:root {
+  /* colour */
+  --paper: #faf9f5;
+  --paper-2: #f3f1ea;
+  --paper-3: #ebe8de;
+  --card: #fffefb;
+  --ink: #141413;
+  --ink-2: #3d3d3a;
+  --muted: #73726c;
+  --faint: #a5a39b;
+  --rule: rgba(20, 20, 19, 0.1);
+  --rule-strong: rgba(20, 20, 19, 0.18);
+  --clay: #d97757;
+  --clay-deep: #c6613f;
+  --clay-wash: #f5e4da;
+  --pos: #c4522e;
+  --neg: #2370cd;
+  --ink-hover: #2d2d2a;
+
+  /* spacing and widths */
+  --card-gap: 14px;
+  --card-x: 20px;
+  --card-y: 22px;
+  --heading-gap: 28px;
+  --figure-gap: 40px;
+  --measure: 700px;
+  --wide: 1120px;
+  --grid-max: 1220px;
+
+  /* corners */
+  --radius: 14px;
+  --radius-sm: 9px;
+  --radius-pixel: 5px;
+  --radius-control: 10px;
+  --radius-panel: 20px;
+  --radius-pill: 999px;
+
+  /* shadow */
+  --shadow: 0 1px 2px rgba(20, 20, 19, 0.04), 0 8px 28px -12px rgba(20, 20, 19, 0.12);
+
+  /* type */
+  --font-serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
