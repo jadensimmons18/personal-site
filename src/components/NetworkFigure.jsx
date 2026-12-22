@@ -1,6 +1,6 @@
 import { DIGIT, forwardPass } from '../lib/network.js'
 
-// Geometry copied from the drawing in Backprop, Slowly.
+// Geometry copied from the drawing in Introduction to neural networks.
 const CELL = 36
 const GRID = { x: 36, y: 160 }
 const HIDDEN = { x: 590, r: 25, gap: 76 }

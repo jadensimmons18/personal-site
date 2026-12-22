@@ -1,57 +1,58 @@
-import { ExternalLink } from '../components/ExternalLink.jsx'
+import { useState } from 'react'
+import { LoadStatus } from '../components/LoadStatus.jsx'
+import { OwnerActions } from '../components/OwnerActions.jsx'
 import { PageHead } from '../components/PageHead.jsx'
-import { ProjectLinks } from '../components/ProjectLinks.jsx'
-import { ProjectPicture } from '../components/ProjectPicture.jsx'
-import { projects } from '../data/projects.js'
+import { ProjectForm } from '../components/ProjectForm.jsx'
+import { ProjectPanel } from '../components/ProjectPanel.jsx'
+import { SearchField } from '../components/SearchField.jsx'
+import { remove, removeImage } from '../lib/content.js'
+import { searchProjects } from '../lib/searchProjects.js'
+import { useSite } from '../lib/site.js'
 
 export function Projects() {
-  const [featured] = projects
+  const { projects, isOwner, reload } = useSite()
+  const [query, setQuery] = useState('')
+  const [editing, setEditing] = useState(null) // a project, 'new' or null
+  const searching = query.trim() !== ''
+  const shown = searching ? searchProjects(projects, query) : projects
+
+  async function deleteProject(project) {
+    await remove('projects', project.id)
+    await removeImage(project.image).catch(console.error)
+    await reload()
+  }
+
   return (
-    <>
-      <PageHead title="Projects">
-        Things I have built, newest first, with links to the live site or the source on GitHub.
-      </PageHead>
+    <div className="projects-page">
+      <PageHead title="Projects" />
 
-      <section className="figure wide">
-        <div className="feature">
-          <div className="plate"><ProjectPicture project={featured} /></div>
-          <div className="feature-text">
-            <p className="card-num">{featured.tools.join(' · ')}</p>
-            <h2>{featured.title}</h2>
-            <p>{featured.description}</p>
-            <div className="hero-cta">
-              {featured.live && <ExternalLink className="btn" href={featured.live}>Live site ↗</ExternalLink>}
-              {featured.github && (
-                <ExternalLink className={featured.live ? 'btn ghost' : 'btn'} href={featured.github}>GitHub ↗</ExternalLink>
-              )}
-            </div>
-          </div>
-        </div>
-        {featured.caption && <p className="fig-note"><b>Figure 1.</b> {featured.caption}</p>}
-      </section>
+      <div className="prose" role="search">
+        <SearchField
+          label="Search projects"
+          hint="Search by title, tool, topic or category"
+          value={query}
+          onChange={setQuery}
+        />
+        <p className="search-status" role="status">
+          {searching && (shown.length === 0
+            ? `No projects match “${query.trim()}”.`
+            : `${shown.length} ${shown.length === 1 ? 'project' : 'projects'} found`)}
+        </p>
+        <LoadStatus />
+        {isOwner && <p className="add"><button className="btn" type="button" onClick={() => setEditing('new')}>Add a project</button></p>}
+      </div>
 
-      <section className="chapter index">
-        <div className="figure wide">
-          <h2>Index of projects</h2>
-          <div className="table-scroll" tabIndex={0} role="region" aria-label="Index of projects">
-            <table className="results">
-              <thead>
-                <tr><th>Project</th><th>What it is</th><th>Built with</th><th>Links</th></tr>
-              </thead>
-              <tbody>
-                {projects.map((project) => (
-                  <tr key={project.id}>
-                    <td>{project.title}</td>
-                    <td>{project.summary}</td>
-                    <td>{project.tools.join(', ')}</td>
-                    <td><ProjectLinks project={project} /></td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-    </>
+      <div className="figure wide panels">
+        {shown.map((project) => (
+          <ProjectPanel
+            key={project.id}
+            project={project}
+            actions={<OwnerActions title={project.title} onEdit={() => setEditing(project)} onDelete={() => deleteProject(project)} />}
+          />
+        ))}
+      </div>
+
+      {editing && <ProjectForm project={editing === 'new' ? null : editing} onClose={() => setEditing(null)} />}
+    </div>
   )
 }

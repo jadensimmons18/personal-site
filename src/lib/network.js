@@ -1,5 +1,5 @@
 // Computes one forward pass of a small 49 → 6 → 10 network, for NetworkFigure.
-// It is the network from Backprop, Slowly, with random (untrained) weights.
+// It is the network from Introduction to neural networks, with random (untrained) weights.
 
 // A handwritten 3 from MNIST, shrunk to 7×7. 0 is blank paper, 1 is full ink.
 export const DIGIT = [

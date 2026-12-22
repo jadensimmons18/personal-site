@@ -1,6 +1,8 @@
 import { Link, NavLink, Outlet, ScrollRestoration, useLocation } from 'react-router'
 import { ExternalLink } from './ExternalLink.jsx'
 import { profile } from '../data/profile.js'
+import { useSite } from '../lib/site.js'
+import { supabase } from '../lib/supabase.js'
 
 const PAGES = [
   ['/projects', 'Projects'],
@@ -11,6 +13,7 @@ const PAGES = [
 /** The nav bar and footer around every page. <Outlet /> is where the page goes. */
 export function Layout() {
   const { pathname } = useLocation()
+  const { isOwner } = useSite()
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
@@ -35,6 +38,9 @@ export function Layout() {
       </main>
 
       <footer className="footer">
+        {isOwner && (
+          <button className="link-btn sign-out" type="button" onClick={() => supabase.auth.signOut()}>Sign out</button>
+        )}
         <nav aria-label="Elsewhere">
           {profile.links.map(({ label, href }) => (
             <ExternalLink key={label} href={href}>{label}</ExternalLink>
