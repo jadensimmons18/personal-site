@@ -54,7 +54,6 @@ h3 { font-weight: 500; letter-spacing: -0.01em; }
 .prose { max-width: var(--measure); margin: 0 auto; padding: 0 clamp(20px, 4vw, 32px); }
 .prose > p { margin: 0 0 1.15em; }
 .chapter-num { font-style: italic; color: var(--clay-deep); font-size: 1.1rem; margin: 0 0 6px !important; }
-.dropcap { float: left; font-size: 4.1em; line-height: 0.82; padding: 0.06em 0.08em 0 0; color: var(--clay-deep); font-weight: 400; }
 .notes { background: var(--paper-2); }
 .instructions { font-size: 0.98rem; background: var(--paper-2); border-radius: var(--radius-sm); padding: 16px 20px; border-left: 3px solid var(--clay); }
 
@@ -129,14 +128,8 @@ figcaption b, .fig-note b { color: var(--ink); }
 .feature-text { padding: 32px 30px; align-self: center; }
 .feature-text h2 { font-size: 2rem; margin-bottom: 16px; }
 .feature-text p:not(.card-num) { font-size: 0.98rem; line-height: 1.6; color: var(--ink-2); margin: 0 0 24px; }
-.after { margin-top: 48px; }
-.toc-h { font-size: 1.2rem; margin: 0 0 8px; }
-.toc { list-style: none; margin: 0 0 32px; padding: 0; }
-.toc li { display: grid; grid-template-columns: 44px 1fr; align-items: baseline; padding: 9px 0; border-bottom: 1px solid var(--rule); }
-.toc a { text-decoration: none; } .toc a:hover { text-decoration: underline; text-decoration-color: var(--clay); text-underline-offset: 4px; }
-.toc .chapter-num { margin: 0 !important; }
-.blog { padding-bottom: clamp(56px, 8vw, 110px); }
-.blog .instructions { margin: 8px 0 36px; }
+.list-page { padding-bottom: clamp(56px, 8vw, 110px); }
+.list-page .instructions { margin: 8px 0 36px; }
 
 @media (max-width: 900px) {
   .feature { grid-template-columns: minmax(0, 1fr); }
@@ -178,7 +171,7 @@ p.load-status { margin-top: 24px; }
 .owner-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; margin: 14px 0; clear: both; }
 .sign-out { margin-right: auto; }
 .no-picture { display: grid; place-items: center; background: var(--paper-2); color: var(--clay-deep); font-size: 4rem; font-style: italic; }
-.home-posts { margin: 24px 0 32px; }
+.prose > .view-more { margin: 32px 0 0; }
 button:disabled { opacity: 0.55; cursor: default; }
 
 /* forms */

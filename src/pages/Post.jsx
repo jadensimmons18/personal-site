@@ -3,9 +3,8 @@ import { NotFound } from './NotFound.jsx'
 import { OwnerActions } from '../components/OwnerActions.jsx'
 import { RichText } from '../components/RichText.jsx'
 import { profile } from '../data/profile.js'
-import { remove, removeImage } from '../lib/content.js'
+import { removePost } from '../lib/content.js'
 import { formatDate } from '../lib/format.js'
-import { pictures } from '../lib/postBody.js'
 import { useSite } from '../lib/site.js'
 import { usePost } from '../lib/usePost.js'
 
@@ -25,8 +24,7 @@ export function Post() {
   }
 
   async function deletePost() {
-    await remove('posts', post.id)
-    await Promise.all(pictures(post.body).map((src) => removeImage(src).catch(console.error)))
+    await removePost(post.id)
     await reload()
     navigate('/blog')
   }

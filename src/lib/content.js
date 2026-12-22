@@ -1,6 +1,7 @@
 // Every read and write of the site's content. The database itself decides who
 // may write (see supabase/setup.sql); nothing here has to be trusted.
 import { slugify } from './format.js'
+import { pictures } from './postBody.js'
 import { shrinkImage } from './shrinkImage.js'
 import { supabase } from './supabase.js'
 
@@ -46,6 +47,12 @@ export async function savePost(post) {
     if (error.code !== '23505') throw error // 23505: that address is taken
     return save('posts', { ...post, slug: `${slug}-${Date.now().toString(36)}` })
   }
+}
+
+/** Deletes a post, then the pictures uploaded for it. */
+export async function removePost(id) {
+  const { body } = await remove('posts', id)
+  await Promise.all(pictures(body).map((src) => removeImage(src).catch(console.error)))
 }
 
 /** Uploads a picture and returns its address. */
