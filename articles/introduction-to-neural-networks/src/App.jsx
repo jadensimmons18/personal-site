@@ -3,7 +3,8 @@ import { loadMNIST } from "./lib/data.js";
 import { DEFAULT_INIT } from "./lib/nn.js";
 import { useSmoothScroll } from "./hooks/useSmoothScroll.js";
 import { Nav } from "./components/Nav.jsx";
-import { DataSection } from "./components/DataSection.jsx";
+import { DataSection, Intro } from "./components/DataSection.jsx";
+import { NetworkSection } from "./components/NetworkSection.jsx";
 import { Anatomy } from "./components/Anatomy.jsx";
 import { Reveal } from "./components/Reveal.jsx";
 import { Lesson } from "./components/lesson/Lesson.jsx";
@@ -37,6 +38,8 @@ export function App() {
     <>
       <Nav />
       <main id="top">
+        <Intro />
+
         {!data && (
           <div className={`loading ${error ? "error" : ""}`}>
             {error ? (
@@ -50,11 +53,12 @@ export function App() {
         )}
 
         <DataSection data={data} />
+        <NetworkSection />
         <Anatomy />
 
         <section className="chapter" id="small">
           <Reveal className="prose">
-            <p className="chapter-num">III.</p>
+            <p className="chapter-num">IV.</p>
             <h2>A network you can hold in your head</h2>
             <p>
               The network is deliberately small: 49 inputs (the 7×7 image), <b>6 hidden neurons</b> and 10 outputs,
@@ -77,7 +81,7 @@ export function App() {
 
         <section className="chapter" id="lab">
           <Reveal className="prose">
-            <p className="chapter-num">IV.</p>
+            <p className="chapter-num">V.</p>
             <h2>The initialization lab</h2>
             <p>
               Before a network has seen a single example its weights must be set to <em>something</em>, and that choice
@@ -106,25 +110,6 @@ export function App() {
             </p>
           </Reveal>
           <Reveal className="figure wide">{data && <Lab data={data} />}</Reveal>
-        </section>
-
-        <section className="chapter notes" id="notes">
-          <Reveal className="prose">
-            <h2>Notes &amp; further reading</h2>
-            <ol className="refs">
-              <li>Rumelhart, D. E., Hinton, G. E. &amp; Williams, R. J. (1986). <em>Learning representations by back-propagating errors.</em> Nature 323, 533–536.</li>
-              <li>LeCun, Y., Bottou, L., Bengio, Y. &amp; Haffner, P. (1998). <em>Gradient-based learning applied to document recognition.</em> Proceedings of the IEEE 86(11).</li>
-              <li>Glorot, X. &amp; Bengio, Y. (2010). <em>Understanding the difficulty of training deep feedforward neural networks.</em> AISTATS.</li>
-              <li>He, K., Zhang, X., Ren, S. &amp; Sun, J. (2015). <em>Delving deep into rectifiers.</em> ICCV.</li>
-              <li>Nielsen, M. (2015). <em>Neural Networks and Deep Learning.</em> Determination Press.</li>
-            </ol>
-            <p className="small muted">
-              Everything on this page runs in your browser, built with React and plain JavaScript, with no
-              machine-learning library. The data is a fixed sample of 5,000 training and 1,000 test images from MNIST.
-              The original images are 28×28; the network sees each one averaged to 7×7 and rescaled so its darkest
-              block is 1.
-            </p>
-          </Reveal>
         </section>
       </main>
 

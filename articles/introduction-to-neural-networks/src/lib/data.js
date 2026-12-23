@@ -45,5 +45,9 @@ export async function loadMNIST(url = DEFAULT_URL) {
     image(idx) {
       return mini.subarray(idx * 49, (idx + 1) * 49);
     },
+    /** The original 28×28 = 784 pixels of one image, scaled to [0, 1]. */
+    original(idx) {
+      return Float32Array.from(raw.subarray(idx * dim, (idx + 1) * dim), (v) => v / 255);
+    },
   };
 }

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 
 const LINKS = [
   ["#data", "The data"],
+  ["#what", "Neural networks"],
   ["#anatomy", "Anatomy"],
   ["#small", "The network"],
   ["#lab", "Initialization lab"],

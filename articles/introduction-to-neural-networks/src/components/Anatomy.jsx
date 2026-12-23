@@ -43,7 +43,7 @@ export function Anatomy() {
   return (
     <section className="chapter" id="anatomy">
       <Reveal className="prose">
-        <p className="chapter-num">II.</p>
+        <p className="chapter-num">III.</p>
         <h2>The anatomy of a guess, and of a correction</h2>
         <p>
           The network in this essay has a three-layer shape. Inputs feed a <em>hidden layer</em> of neurons,
