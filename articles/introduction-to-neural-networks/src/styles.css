@@ -261,6 +261,7 @@ ul.fancy li::before {
   max-width: 1220px; margin: 36px auto 0; padding: 0 clamp(16px, 3vw, 40px);
   display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px;
 }
+.anatomy + .prose { margin-top: 40px; }
 .card {
   background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius);
   padding: 22px 20px 18px; display: flex; flex-direction: column; box-shadow: var(--shadow);

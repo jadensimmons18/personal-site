@@ -59,11 +59,10 @@ export function App() {
         <section className="chapter" id="small">
           <Reveal className="prose">
             <p className="chapter-num">IV.</p>
-            <h2>A network you can hold in your head</h2>
+            <h2>A visual of the network</h2>
             <p>
-              The network is deliberately small: 49 inputs (the 7×7 image), <b>6 hidden neurons</b> and 10 outputs,
-              364 parameters in all. Few enough that every connection is drawn, and you can watch each neuron take its
-              turn.
+              This visual goes step by step through a full forward pass and backpropagation. Each step has a description of what is happening. You can press play and let it automatically 
+              run through each step on its own or what i recommend is to go one slide at a time at your own pace, while reading the notes to the right to understand exactly what is happening at each step.
             </p>
             <p className="instructions">
               <b>How to use it.</b> Press <kbd>play</kbd> (or <kbd>space</kbd>) and the walkthrough moves through one

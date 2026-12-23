@@ -62,6 +62,12 @@ export function Anatomy() {
           </article>
         ))}
       </Reveal>
+      <Reveal className="prose">
+        <p>
+          Seeing all of these formulas at once can be daunting, but don't worry. Most of them boil down to simple
+          multiplication and addition, just written in fancy math notation.
+        </p>
+      </Reveal>
     </section>
   );
 }
